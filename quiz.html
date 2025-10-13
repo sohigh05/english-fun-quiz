@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>English Fun Quiz</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .page-section{display:none}
+    .page-section.active{display:block}
+    .nav-pages{display:flex;justify-content:space-between;margin-top:20px}
+    .video-box{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;margin:15px 0 25px;box-shadow:0 8px 25px rgba(0,0,0,.1)}
+    .video-box iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none}
+    .correct-glow{box-shadow:0 0 0 3px #10b981,0 10px 28px rgba(16,185,129,.2);border-radius:12px}
+    .correct-ring{outline:3px solid #10b981;border-radius:12px;box-shadow:0 10px 28px rgba(16,185,129,.2)}
+  </style>
+</head>
+
+<body>
+  <audio id="bgm" src="audio/Iframe Funny Cartoon Kids Background Music For Videos [3SrJyeVdO9E].mp3" autoplay loop muted></audio>
+
+  <header class="container">
+    <img class="banner" src="images/banner2.jpg" alt="English Fun Quiz Banner">
+    <div class="header-row">
+      <div>
+        <h1>English Fun Quiz</h1>
+        <p class="subtitle">Identify Classroom Objects & Places</p>
+      </div>
+      <button id="muteBtn" class="btn outline small">Unmute Music</button>
+    </div>
+  </header>
+
+  <main class="container card centered">
+    <p class="hint">Click an answer, then press <em>Check Answer</em>. If wrong, the correct answer will be shown.</p>
+
+    <!-- PAGE 1 -->
+    <section id="page1" class="page-section active">
+      <h2>Part 1: Objects in Classroom</h2>
+
+      <div class="video-box">
+        <iframe id="vid1"
+          src="https://www.youtube.com/embed/41cJ0mqWses?rel=0&autoplay=1&mute=1"
+          title="YouTube video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+
+      <fieldset class="qblock">
+        <legend>1) Which one can you sit on?</legend>
+        <label><input type="radio" name="Q1" value="false"><img src="images/table.png" width="90"> Table</label>
+        <label><input type="radio" name="Q1" value="true"><img src="images/chair.jpg" width="90"> Chair</label>
+        <label><input type="radio" name="Q1" value="false"><img src="images/ruler.webp" width="90"> Ruler</label>
+        <span class="feedback" id="F1"></span>
+      </fieldset>
+
+      <fieldset class="qblock">
+        <legend>2) Which one do we use to write?</legend>
+        <label><input type="radio" name="Q2" value="true"><img src="images/pencil.webp" width="90"> Pencil</label>
+        <label><input type="radio" name="Q2" value="false"><img src="images/eraser.png" width="90"> Eraser</label>
+        <label><input type="radio" name="Q2" value="false"><img src="images/book.jpg" width="90"> Book</label>
+        <span class="feedback" id="F2"></span>
+      </fieldset>
+
+      <fieldset class="qblock">
+        <legend>3) What do teachers write on in class?</legend>
+        <label><input type="radio" name="Q3" value="true"><img src="images/blackboard.jpg" width="90"> Blackboard</label>
+        <label><input type="radio" name="Q3" value="false"><img src="images/backpack.jpg" width="90"> Backpack</label>
+        <label><input type="radio" name="Q3" value="false"><img src="images/window.jpg" width="90"> Window</label>
+        <span class="feedback" id="F3"></span>
+      </fieldset>
+
+      <fieldset class="qblock">
+        <legend>4) Which object helps erase pencil marks?</legend>
+        <label><input type="radio" name="Q4" value="false"><img src="images/book.jpg" width="90"> Book</label>
+        <label><input type="radio" name="Q4" value="true"><img src="images/eraser.png" width="90"> Eraser</label>
+        <label><input type="radio" name="Q4" value="false"><img src="images/pencil.webp" width="90"> Pencil</label>
+        <span class="feedback" id="F4"></span>
+      </fieldset>
+
+      <fieldset class="qblock">
+        <legend>5) What do we use to carry books?</legend>
+        <label><input type="radio" name="Q5" value="false"><img src="images/chair.jpg" width="90"> Chair</label>
+        <label><input type="radio" name="Q5" value="true"><img src="images/backpack.jpg" width="90"> Backpack</label>
+        <label><input type="radio" name="Q5" value="false"><img src="images/book.jpg" width="90"> Book</label>
+        <span class="feedback" id="F5"></span>
+      </fieldset>
+
+      <fieldset class="qblock">
+        <legend>6) Which object shows the time?</legend>
+        <label><input type="radio" name="Q6" value="true"><img src="images/clock.jpg" width="90"> Clock</label>
+        <label><input type="radio" name="Q6" value="false"><img src="images/ruler.webp" width="90"> Ruler</label>
+        <label><input type="radio" name="Q6" value="false"><img src="images/pencil.webp" width="90"> Pencil</label>
+        <span class="feedback" id="F6"></span>
+      </fieldset>
+
+      <div class="actions">
+        <button id="checkAll" class="btn big">Check Answer</button>
+        <button id="resetAll" class="btn outline big">Take Quiz Again</button>
+      </div>
+
+      <div class="nav-pages">
+        <span></span>
+        <button id="nextPage" class="btn outline big">Next ➜ Places</button>
+      </div>
+    </section>
+
+    <!-- PAGE 2 -->
+    <section id="page2" class="page-section">
+      <h2>Part 2: Places Around Us</h2>
+
+      <div class="video-box">
+        <iframe id="vid2"
+          src="https://www.youtube.com/embed/FxRGkjkVTGA?rel=0"
+          title="YouTube video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+
+      <fieldset class="qblock">
+        <legend>1) We can see many animals at the ____.</legend>
+        <label><input type="radio" name="Q7" value="true"><img src="images/zoo.webp" width="110"> Zoo</label>
+        <label><input type="radio" name="Q7" value="false"><img src="images/bank.jpg" width="110"> Bank</label>
+        <label><input type="radio" name="Q7" value="false"><img src="images/bakery.jpg" width="110"> Bakery</label>
+        <span class="feedback" id="F7"></span>
+      </fieldset>
+
+      <fieldset class="qblock">
+        <legend>2) We read many books at the ____.</legend>
+        <label><input type="radio" name="Q8" value="true"><img src="images/library.jpg" width="110"> Library</label>
+        <label><input type="radio" name="Q8" value="false"><img src="images/hospital.jpg" width="110"> Hospital</label>
+        <label><input type="radio" name="Q8" value="false"><img src="images/station.jpg" width="110"> Station</label>
+        <span class="feedback" id="F8"></span>
+      </fieldset>
+
+      <fieldset class="qblock">
+        <legend>3) We see paintings in a ____.</legend>
+        <label><input type="radio" name="Q9" value="true"><img src="images/museum.webp" width="110"> Museum</label>
+        <label><input type="radio" name="Q9" value="false"><img src="images/playground.jpg" width="110"> Playground</label>
+        <label><input type="radio" name="Q9" value="false"><img src="images/market.jpg" width="110"> Market</label>
+        <span class="feedback" id="F9"></span>
+      </fieldset>
+
+      <fieldset class="qblock">
+        <legend>4) We buy bread at the ____.</legend>
+        <label><input type="radio" name="Q10" value="true"><img src="images/bakery.jpg" width="110"> Bakery</label>
+        <label><input type="radio" name="Q10" value="false"><img src="images/bank.jpg" width="110"> Bank</label>
+        <label><input type="radio" name="Q10" value="false"><img src="images/library.jpg" width="110"> Library</label>
+        <span class="feedback" id="F10"></span>
+      </fieldset>
+
+      <fieldset class="qblock">
+        <legend>5) We get money from the ____.</legend>
+        <label><input type="radio" name="Q11" value="true"><img src="images/bank.jpg" width="110"> Bank</label>
+        <label><input type="radio" name="Q11" value="false"><img src="images/zoo.webp" width="110"> Zoo</label>
+        <label><input type="radio" name="Q11" value="false"><img src="images/museum.webp" width="110"> Museum</label>
+        <span class="feedback" id="F11"></span>
+      </fieldset>
+
+      <fieldset class="qblock">
+        <legend>6) We buy fruits and vegetables at the ____.</legend>
+        <label><input type="radio" name="Q12" value="true"><img src="images/market.jpg" width="110"> Market</label>
+        <label><input type="radio" name="Q12" value="false"><img src="images/library.jpg" width="110"> Library</label>
+        <label><input type="radio" name="Q12" value="false"><img src="images/zoo.webp" width="110"> Zoo</label>
+        <span class="feedback" id="F12"></span>
+      </fieldset>
+
+      <div class="actions">
+        <button id="checkAll2" class="btn big">Check Answer</button>
+        <button id="resetAll2" class="btn outline big">Take Quiz Again</button>
+      </div>
+
+      <div class="nav-pages">
+        <button id="prevPage" class="btn outline big">⬅ Back to Classroom</button>
+        <a href="index.html" class="btn linklike big">Back to Home</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer"><small>Good luck & have fun!</small></footer>
+
+  <script src="app.js"></script>
+
+  <script>
+    const page1 = document.getElementById("page1");
+    const page2 = document.getElementById("page2");
+    const vid1  = document.getElementById("vid1");
+    const vid2  = document.getElementById("vid2");
+
+    function enableRadios(section){
+      section.querySelectorAll('input[type="radio"]').forEach(r => r.disabled = false);
+    }
+    function clearFeedback(section){
+      section.querySelectorAll('.feedback').forEach(f => { f.textContent = ''; f.className = 'feedback'; });
+      section.querySelectorAll('.correct-glow').forEach(el => el.classList.remove('correct-glow'));
+      section.querySelectorAll('.correct-ring').forEach(el => el.classList.remove('correct-ring'));
+    }
+    function uncheckAll(section){
+      section.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+    }
+
+    function showPage(target){
+      if (target === 1){
+        page2.classList.remove("active");
+        page1.classList.add("active");
+        enableRadios(page1);
+        if (vid2) vid2.src = vid2.src.replace("autoplay=1","autoplay=0");
+        if (vid1 && !/autoplay=1/.test(vid1.src)) vid1.src += (vid1.src.includes('?')?'&':'?')+'autoplay=1&mute=1';
+      } else {
+        page1.classList.remove("active");
+        page2.classList.add("active");
+        enableRadios(page2);
+        if (vid1) vid1.src = vid1.src.replace("autoplay=1","autoplay=0");
+        if (vid2 && !/autoplay=1/.test(vid2.src)) vid2.src += (vid2.src.includes('?')?'&':'?')+'autoplay=1&mute=1';
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    document.getElementById("nextPage").onclick = () => showPage(2);
+    document.getElementById("prevPage").onclick = () => showPage(1);
+    enableRadios(page1);
+
+    function checkPage2(){
+      const sec = page2;
+      let score = 0;
+      for (let i=7; i<=12; i++){
+        const radios  = sec.querySelectorAll(`input[name="Q${i}"]`);
+        const chosen  = Array.from(radios).find(r => r.checked);
+        const correct = Array.from(radios).find(r => r.value === 'true');
+        const fb      = document.getElementById(`F${i}`);
+        radios.forEach(r => r.disabled = true);
+
+        if (chosen && chosen.value === 'true'){
+          score++;
+          fb.textContent = 'Congratulations';
+          fb.className = 'feedback ok';
+        } else {
+          fb.textContent = 'Try again next time';
+          fb.className = 'feedback bad';
+          if (correct){
+            const img   = correct.nextElementSibling;
+            const label = correct.closest('label');
+            if (img)   img.classList.add('correct-glow');
+            if (label) label.classList.add('correct-ring');
+          }
+        }
+      }
+      alert(`Your score for this page: ${score}/6`);
+    }
+
+    function resetPage2(){
+      const sec = page2;
+      enableRadios(sec);
+      uncheckAll(sec);
+      clearFeedback(sec);
+    }
+
+    document.getElementById('checkAll2').addEventListener('click', checkPage2);
+    document.getElementById('resetAll2').addEventListener('click', resetPage2);
+  </script>
+</body>
+</html>
